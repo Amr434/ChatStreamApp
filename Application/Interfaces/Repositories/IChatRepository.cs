@@ -12,7 +12,7 @@ namespace Infrastructure.Repositories
     {
         Task<ChatRoom?> GetChatWithUsersAsync(Guid chatId);
         Task<ChatRoom> GetById(string id,params string[] includeProperties);
-        Task<ChatRoom?> GetPrivateChatBetweenUsersAsync(string user1id,string user2id);
+        Task<ChatRoom?> GetPrivateChatBetweenUsersAsync(Guid user1id,Guid user2id);
         Task<IEnumerable<ChatRoom>> GetAllChatRoomForUserAsync(string userid);
         Task<IEnumerable<ChatRoom>> GetRecentChatsAsync(string userid,int limit=10);
     }

@@ -11,7 +11,6 @@ namespace Application.UserMapping
     {
         public ChatMapping()
         {
-            // 🔹 Update chat room
             CreateMap<UpdateChatRoomDto, ChatRoom>()
                 .ForMember(x => x.Name, y => y.MapFrom(t => t.Name))
                 .ForMember(x => x.IsGroup, y => y.MapFrom(t => t.IsGroup))
@@ -19,7 +18,6 @@ namespace Application.UserMapping
                 .ForMember(x => x.Id, y => y.MapFrom(t => t.chatRoomId))
                 .ReverseMap();
 
-            // 🔹 Chat room list
             CreateMap<ChatRoom, ChatRoomListDto>()
                    .ForMember(d => d.ChatRoomId, opt => opt.MapFrom(s => s.Id.ToString()))
                    .ForMember(d => d.ProfileImageUrl, opt => opt.MapFrom(s =>
@@ -38,15 +36,12 @@ namespace Application.UserMapping
                    .ForMember(d => d.LastActivityAt, opt => opt.MapFrom(s =>
                        s.Messages.OrderByDescending(m => m.SentAt)
                            .Select(m => (DateTime?)m.SentAt).FirstOrDefault()))
-                   .ForMember(d => d.UnreadCount, opt => opt.Ignore()); // you’ll likely compute it at runtime
+                   .ForMember(d => d.UnreadCount, opt => opt.Ignore()); 
 
-
-            // 🔹 Create group chat (one-way)
             CreateMap<CreateGroupChatDto, ChatRoom>()
                 .ForMember(x => x.Description, y => y.MapFrom(t => t.Description))
                 .ForMember(x => x.Name, y => y.MapFrom(t => t.Name));
 
-            // 🔹 UserChat ↔ UserChatDto
             CreateMap<UserChat, UserChatDto>()
                 .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.UserId.ToString()))
                 .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.User != null ? src.User.DisplayName : null))
@@ -58,7 +53,6 @@ namespace Application.UserMapping
                 .ForMember(dest => dest.LastSeen, opt => opt.MapFrom(src => src.User != null ? src.User.LastSeen.DateTime : DateTime.Now))
                 .ReverseMap();
 
-            // 🔹 ChatRoom ↔ ChatRoomDto
             CreateMap<ChatRoom, ChatRoomDto>()
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
                 .ForMember(dest => dest.IsGroup, opt => opt.MapFrom(src => src.IsGroup))
