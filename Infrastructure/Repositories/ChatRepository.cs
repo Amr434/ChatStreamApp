@@ -47,16 +47,15 @@ namespace Infrastructure.Repositories
                 .FirstOrDefaultAsync(c => c.Id == chatId);
         }
 
-        public async Task<ChatRoom?> GetPrivateChatBetweenUsersAsync(string user1Id, string user2Id)
+        public async Task<ChatRoom?> GetPrivateChatBetweenUsersAsync(Guid user1Id, Guid user2Id)
         {
-            var user1Guid = Guid.Parse(user1Id);
-            var user2Guid = Guid.Parse(user2Id);
+           
 
             return await _context.chatRooms
                 .FirstOrDefaultAsync(cr =>
                     !cr.IsGroup &&
-                    cr.UserChats.Any(u => u.UserId == user1Guid) &&
-                    cr.UserChats.Any(u => u.UserId == user2Guid));
+                    cr.UserChats.Any(u => u.UserId == user1Id) &&
+                    cr.UserChats.Any(u => u.UserId == user2Id));
         }
 
         public async Task<IEnumerable<ChatRoom>> GetRecentChatsAsync(string userid, int limit = 10)
