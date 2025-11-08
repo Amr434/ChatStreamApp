@@ -131,7 +131,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("Connections", (string)null);
                 });
 
-            modelBuilder.Entity("ChatApp.Domain.Entities.Message", b =>
+            modelBuilder.Entity("ChatApp.Domain.Entities.MessageService", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -537,7 +537,7 @@ namespace Infrastructure.Migrations
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("ChatApp.Domain.Entities.Message", "LastMessage")
+                    b.HasOne("ChatApp.Domain.Entities.MessageService", "LastMessage")
                         .WithOne()
                         .HasForeignKey("ChatApp.Domain.Entities.ChatRoom", "LastMessageId")
                         .OnDelete(DeleteBehavior.NoAction);
@@ -558,7 +558,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("ChatApp.Domain.Entities.Message", b =>
+            modelBuilder.Entity("ChatApp.Domain.Entities.MessageService", b =>
                 {
                     b.HasOne("ChatApp.Domain.Entities.ChatRoom", "ChatRoom")
                         .WithMany("Messages")
@@ -566,7 +566,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ChatApp.Domain.Entities.Message", "ParentMessage")
+                    b.HasOne("ChatApp.Domain.Entities.MessageService", "ParentMessage")
                         .WithMany("Replies")
                         .HasForeignKey("ParentMessageId");
 
@@ -585,13 +585,13 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("ChatApp.Domain.Entities.MessageAttachment", b =>
                 {
-                    b.HasOne("ChatApp.Domain.Entities.Message", "Message")
+                    b.HasOne("ChatApp.Domain.Entities.MessageService", "MessageService")
                         .WithMany("Attachments")
                         .HasForeignKey("MessageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Message");
+                    b.Navigation("MessageService");
                 });
 
             modelBuilder.Entity("ChatApp.Domain.Entities.MessageReaction", b =>
@@ -600,7 +600,7 @@ namespace Infrastructure.Migrations
                         .WithMany("MessageReactions")
                         .HasForeignKey("ApplicationUserId");
 
-                    b.HasOne("ChatApp.Domain.Entities.Message", "Message")
+                    b.HasOne("ChatApp.Domain.Entities.MessageService", "MessageService")
                         .WithMany("Reactions")
                         .HasForeignKey("MessageId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -612,14 +612,14 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Message");
+                    b.Navigation("MessageService");
 
                     b.Navigation("User");
                 });
 
             modelBuilder.Entity("ChatApp.Domain.Entities.MessageStatus", b =>
                 {
-                    b.HasOne("ChatApp.Domain.Entities.Message", "Message")
+                    b.HasOne("ChatApp.Domain.Entities.MessageService", "MessageService")
                         .WithMany("MessageStatuses")
                         .HasForeignKey("MessageId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -631,7 +631,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Message");
+                    b.Navigation("MessageService");
 
                     b.Navigation("User");
                 });
@@ -724,7 +724,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("UserChats");
                 });
 
-            modelBuilder.Entity("ChatApp.Domain.Entities.Message", b =>
+            modelBuilder.Entity("ChatApp.Domain.Entities.MessageService", b =>
                 {
                     b.Navigation("Attachments");
 

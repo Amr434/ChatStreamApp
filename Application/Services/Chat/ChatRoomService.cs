@@ -692,7 +692,7 @@ namespace Application.Services.Chat
                     .GetAsync(x => x.Id.ToString() == messageId);
 
                 if (message == null)
-                    return Result.Failure("Message is null or empty");
+                    return Result.Failure("MessageService is null or empty");
 
                 ChatRoom.LastMessage = message;
                 ChatRoom.UpdatedAt = DateTime.Now;

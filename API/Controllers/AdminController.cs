@@ -42,7 +42,7 @@ namespace API.Controllers
                     });
                 }
 
-                _logger.LogInformation("[AdminController] Successfully retrieved {UserCount} users.", results.Value?.Count ?? 0);
+                _logger.LogInformation("[AdminController] Successfully retrieved {UserCount} users.", results.Value?.ToList().Count ?? 0);
 
                 return Ok(new
                 {

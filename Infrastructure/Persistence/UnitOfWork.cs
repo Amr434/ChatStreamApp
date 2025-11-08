@@ -26,12 +26,14 @@ namespace Infrastructure.Persistence
                 ApplicationDbContext context,
                 IUserRepository userRepository,
                 ITokenRepository tokenRepository,
-                IChatRepository chat)
+                IChatRepository chat,
+                IMessageRepository messageRepository)
         {
             _context = context;
             Users = userRepository;
             Token = tokenRepository;
             ChatRoomRepository = chat;
+            MessageRepository = messageRepository;
         }       
         public async Task<int> SaveChangesAsync()
         {

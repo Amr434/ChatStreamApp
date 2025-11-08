@@ -2,6 +2,7 @@
 using ChatApp.Infrastructure.Persistence;
 using Serilog;
 using ChatApp.Infrastructure.Extensions;
+using ChatApp.API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +18,7 @@ builder.Host.UseSerilog((context, services, configuration) =>
             rollingInterval: RollingInterval.Day,
             retainedFileCountLimit: 30,
             shared: true,
-            outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}");
+            outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss} {Level:u3}] {MessageService:lj}{NewLine}{Exception}");
 });
 
 builder.Services
@@ -27,6 +28,17 @@ builder.Services
     .AddSwaggerDocumentation()
     .AddControllers();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials()
+            .SetIsOriginAllowed(_ => true); // allow all origins
+    });
+});
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -35,9 +47,12 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAll");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
+app.MapHub<ChatHub>("/hubs/chat");
+app.UseCors();
 app.Run();

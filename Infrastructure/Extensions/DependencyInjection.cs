@@ -12,6 +12,7 @@ using Application.Services.Chat;
 using Application.Services.User;
 using ChatApp.Domain.Entities;
 using Infrastructure.Persistence;
+using Application.Services.MessageService;
 
 namespace ChatApp.Infrastructure.Extensions
 {
@@ -26,17 +27,17 @@ namespace ChatApp.Infrastructure.Extensions
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
-            // Repositories
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IChatRepository, ChatRepository>();
             services.AddScoped<ITokenRepository, TokenRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-            // Services
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IChatRoomService, ChatRoomService>();
             services.AddScoped<IEmailService, EmailService>();
 
+            services.AddScoped<IMessageService, MessageService>();
+            services.AddScoped<IMessageRepository, MessageRepository>();
             return services;
         }
     }

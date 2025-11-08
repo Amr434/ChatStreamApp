@@ -14,7 +14,7 @@ namespace Application.Services.Chat
             Task<Result<IEnumerable<ChatRoomListDto>>> GetAllChatRoomsForUserAsync(string userId);
             Task<Result<IEnumerable<UserChatDto>>> GetGroupChatMembersAsync(string chatRoomId);
 
-        Task<Result<string>> AddUserToGroupChatAsync(AddUserToGroupChatDto dto);
+            Task<Result<string>> AddUserToGroupChatAsync(AddUserToGroupChatDto dto);
             Task<Result> RemoveUserFromGroupChatAsync(string chatRoomId, string userId);
             Task<Result> PromoteUserToAdminAsync(string chatRoomId, string userId);
             public Task<Result<string>> DemoteUserFromAdminAsync(string chatRoomId, string userId);

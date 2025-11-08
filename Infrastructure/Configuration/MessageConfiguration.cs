@@ -18,6 +18,11 @@ namespace Infrastructure.Configuration
             builder.Property(m => m.SentAt)
                    .HasDefaultValueSql("GETUTCDATE()");
 
+            builder.Property(m => m.ClientMessageId)
+                .IsRequired()
+                .HasMaxLength (60);
+
+                
 
             builder.HasOne(m => m.ChatRoom)
                    .WithMany(c => c.Messages) 
