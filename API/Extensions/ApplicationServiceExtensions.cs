@@ -6,7 +6,9 @@ namespace ChatApp.API.Extensions
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            services.AddAutoMapper(typeof(Application.UserMapping.UserMapping).Assembly);
+            services.AddAutoMapper(typeof(Application.MessageMapping.MessageMapping).Assembly);
+
+            services.AddSignalR();
             return services;
         }
     }

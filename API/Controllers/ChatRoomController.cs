@@ -639,7 +639,7 @@ namespace API.Controllers
                     });
                 }
 
-                _logger.LogInformation("[ChatRoomController] Chat room updated successfully. ChatRoomId: {ChatRoomId}", dto.Id);
+                _logger.LogInformation("[ChatRoomController] Chat room updated successfully");
 
                 return Ok(new
                 {
@@ -649,7 +649,7 @@ namespace API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "[ChatRoomController] Exception occurred while updating chat room. ChatRoomId: {ChatRoomId}", dto.Id);
+                _logger.LogError(ex, "[ChatRoomController] Exception occurred while updating chat room");
                 return StatusCode(500, new
                 {
                     Success = false,
@@ -658,5 +658,58 @@ namespace API.Controllers
             }
         }
 
+        [HttpPost("create-private-chat")]
+        public async Task<IActionResult> CreatePrivateChat(string user1Id, string user2Id)
+        {
+            _logger.LogInformation("[ChatRoomController] Starting CreatePrivateChat between User1: {User1Id} and User2: {User2Id}", user1Id, user2Id);
+
+            if (string.IsNullOrEmpty(user1Id) || string.IsNullOrEmpty(user2Id))
+            {
+                _logger.LogWarning("[ChatRoomController] CreatePrivateChat failed: One or both user IDs are null or empty. User1: {User1Id}, User2: {User2Id}", user1Id, user2Id);
+                return BadRequest(new
+                {
+                    Success = false,
+                    Message = "User IDs cannot be null or empty."
+                });
+            }
+
+            try
+            {
+                _logger.LogInformation("[ChatRoomController] Calling ChatRoomService.CreatePrivateChatAsync for users {User1Id} and {User2Id}", user1Id, user2Id);
+
+                var result = await _chatRoomService.CreatePrivateChatAsync(user1Id, user2Id);
+
+                if (!result.Success)
+                {
+                    _logger.LogWarning("[ChatRoomController] Failed to create private chat between users {User1Id} and {User2Id}. Reason: {Error}", user1Id, user2Id, result.Error);
+                    return BadRequest(new
+                    {
+                        Success = false,
+                        Message = result.Error
+                    });
+                }
+
+                _logger.LogInformation("[ChatRoomController] Successfully created private chat between users {User1Id} and {User2Id}", user1Id, user2Id);
+
+                return Ok(new
+                {
+                    Success = true,
+                    ChatRoom = result.Value
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "[ChatRoomController] Unexpected error while creating private chat between users {User1Id} and {User2Id}. Exception: {MessageService}", user1Id, user2Id, ex.Message);
+                return StatusCode(500, new
+                {
+                    Success = false,
+                    Message = "An unexpected error occurred while creating the private chat."
+                });
+            }
+            finally
+            {
+                _logger.LogInformation("[ChatRoomController] Finished processing CreatePrivateChat request for User1: {User1Id} and User2: {User2Id}", user1Id, user2Id);
+            }
+        }
     }
 }
